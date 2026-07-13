@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sombreros de Colombia — Vueltiao Fino 21, Símbolo Nacional</title>
+<style>
+  :root{
+    --cream: #F3EAD3;
+    --cream-deep: #E9DDBC;
+    --ink: #211C14;
+    --ink-soft: #4A4130;
+    --ochre: #A9662B;
+    --ochre-deep: #7C481A;
+    --green: #3E4A32;
+    --wine: #7A2A2A;
+    --line: rgba(33,28,20,0.16);
+    --white: #FCFAF3;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family: 'Iowan Old Style','Georgia',serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=Archivo:wght@400;500;600&display=swap');
+  h1,h2,h3,.display{font-family:'Fraunces',serif; font-weight:600; letter-spacing:-0.01em;}
+  p, a, button, li, span.body-font{font-family:'Archivo',sans-serif;}
+
+  .eyebrow{
+    font-family:'Archivo',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.18em;
+    font-size:0.72rem;
+    font-weight:600;
+    color:var(--ochre-deep);
+  }
+
+  /* --- Trenza divider: signature element, 21 strands woven pattern --- */
+  .trenza{
+    width:100%;
+    height:34px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+  .trenza svg{height:100%;width:auto;max-width:900px;}
+
+  header.hero{
+    min-height:92vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    position:relative;
+    padding: 28px 6vw 56px;
+    background:
+      linear-gradient(180deg, rgba(33,28,20,0.05) 0%, rgba(33,28,20,0.55) 78%, rgba(33,28,20,0.75) 100%),
+      var(--ink-soft);
+    background-size:cover;
+    background-position:center;
+    color:var(--white);
+  }
+  nav{
+    position:absolute; top:0; left:0; right:0;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:26px 6vw;
+  }
+  .brand{
+    font-family:'Fraunces',serif; font-weight:600; font-size:1.05rem;
+    color:var(--white); letter-spacing:0.01em;
+  }
+  .hero-img-placeholder{
+    position:absolute; inset:0;
+    background:repeating-linear-gradient(135deg, #55492F 0px, #55492F 2px, #4A4130 2px, #4A4130 40px);
+    display:flex; align-items:center; justify-content:center;
+    color:rgba(255,255,255,0.45);
+    font-family:'Archivo',sans-serif; font-size:0.85rem; text-align:center; z-index:0;
+  }
+  header.hero > *{position:relative; z-index:1;}
+
+  .hero-content{max-width:640px;}
+  .hero-content .eyebrow{color:#E7C98F; margin-bottom:14px;}
+  .hero-content h1{
+    font-size:clamp(2.4rem, 5.4vw, 4.2rem);
+    line-height:1.02;
+    color:var(--white);
+    margin-bottom:18px;
+  }
+  .hero-content .sub{
+    font-family:'Archivo',sans-serif;
+    font-size:1.05rem;
+    color:rgba(252,250,243,0.86);
+    max-width:520px;
+    margin-bottom:30px;
+    line-height:1.5;
+  }
+  .price-row{
+    display:flex; align-items:center; gap:22px; flex-wrap:wrap; margin-bottom:26px;
+  }
+  .price{
+    font-family:'Fraunces',serif; font-weight:600; font-size:2rem; color:var(--white);
+  }
+  .price small{
+    display:block; font-family:'Archivo',sans-serif; font-weight:500; font-size:0.7rem;
+    text-transform:uppercase; letter-spacing:0.12em; color:rgba(252,250,243,0.6);
+  }
+
+  .btn-wsp{
+    display:inline-flex; align-items:center; gap:10px;
+    background:var(--ochre); color:var(--white);
+    font-family:'Archivo',sans-serif; font-weight:600; font-size:0.95rem;
+    padding:16px 26px; border-radius:3px; text-decoration:none;
+    border:1px solid var(--ochre);
+    transition:background 0.2s ease, transform 0.15s ease;
+  }
+  .btn-wsp:hover{background:var(--ochre-deep); transform:translateY(-1px);}
+  .btn-wsp:focus-visible{outline:3px solid var(--white); outline-offset:2px;}
+
+  section{padding: 90px 6vw;}
+  .narrow{max-width:760px; margin:0 auto;}
+  .wide{max-width:1100px; margin:0 auto;}
+
+  .section-head{margin-bottom:44px;}
+  .section-head h2{font-size:clamp(1.7rem,3vw,2.5rem); margin-top:10px; color:var(--ink);}
+
+  .why-grid{
+    display:grid; grid-template-columns: 1fr 1fr; gap:56px; align-items:start;
+  }
+  .why-grid p{font-size:1.05rem; line-height:1.7; color:var(--ink-soft); margin-bottom:16px;}
+  .why-figure{
+    background:var(--cream-deep); border:1px solid var(--line);
+    aspect-ratio: 4/5; display:flex; align-items:center; justify-content:center;
+    color:var(--ink-soft); font-family:'Archivo',sans-serif; font-size:0.85rem; text-align:center; padding:20px;
+  }
+
+  .tech-block{
+    background:var(--ink); color:var(--white);
+    border-radius:4px; padding:44px 42px; margin-top:48px;
+  }
+  .tech-block .eyebrow{color:#D9B87E;}
+  .tech-block h3{font-size:1.5rem; margin:12px 0 16px; color:var(--white);}
+  .tech-block p{font-family:'Archivo',sans-serif; line-height:1.75; color:rgba(252,250,243,0.86); font-size:1rem;}
+  .tech-block p + p{margin-top:14px;}
+  .tech-block strong{color:#E7C98F; font-weight:600;}
+
+  .gallery{
+    display:grid; grid-template-columns: repeat(3, 1fr); gap:18px; margin-top:48px;
+  }
+  .gallery .ph{
+    aspect-ratio:3/4; background:var(--cream-deep); border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center; color:var(--ink-soft);
+    font-family:'Archivo',sans-serif; font-size:0.78rem; text-align:center; padding:14px;
+  }
+
+  .variants{background:var(--white);}
+  .variants-intro{max-width:640px; margin-bottom:40px;}
+  .variants-intro h2{font-size:clamp(1.5rem,2.6vw,2.1rem);}
+  .variants-intro p{font-family:'Archivo',sans-serif; color:var(--ink-soft); margin-top:12px; line-height:1.6;}
+
+  .variant-row{
+    display:grid; grid-template-columns: repeat(2, 1fr); gap:20px; margin-bottom:56px;
+  }
+  .variant-card{
+    display:flex; gap:18px; background:var(--cream); border:1px solid var(--line);
+    padding:18px; border-radius:3px;
+  }
+  .variant-card .thumb{
+    width:96px; height:96px; flex-shrink:0; background:var(--cream-deep);
+    display:flex; align-items:center; justify-content:center; font-size:0.65rem;
+    color:var(--ink-soft); font-family:'Archivo',sans-serif; text-align:center; padding:6px;
+  }
+  .variant-card .info h4{font-family:'Fraunces',serif; font-size:1.15rem; margin-bottom:4px;}
+  .variant-card .info .tag{
+    font-family:'Archivo',sans-serif; font-size:0.68rem; text-transform:uppercase;
+    letter-spacing:0.1em; color:var(--ochre-deep); font-weight:600; margin-bottom:8px; display:block;
+  }
+  .variant-card .info p{font-family:'Archivo',sans-serif; font-size:0.88rem; color:var(--ink-soft); line-height:1.5; margin-bottom:10px;}
+  .variant-card .info a{
+    font-family:'Archivo',sans-serif; font-size:0.82rem; font-weight:600; color:var(--wine);
+    text-decoration:none; border-bottom:1px solid var(--wine); padding-bottom:1px;
+  }
+
+  .trust{
+    background:var(--green); color:var(--white);
+  }
+  .trust .wide{display:grid; grid-template-columns: 1fr 1fr 1fr; gap:40px;}
+  .trust h2{color:var(--white); font-size:clamp(1.6rem,2.8vw,2.2rem); grid-column:1/-1; margin-bottom:8px;}
+  .trust-item .eyebrow{color:#C9D4B8;}
+  .trust-item h4{font-family:'Fraunces',serif; font-size:1.2rem; margin:10px 0 8px; color:var(--white);}
+  .trust-item p{font-family:'Archivo',sans-serif; font-size:0.92rem; line-height:1.6; color:rgba(252,250,243,0.85);}
+
+  .final-cta{
+    text-align:center; background:var(--ink); color:var(--white); padding:100px 6vw;
+  }
+  .final-cta h2{color:var(--white); font-size:clamp(1.8rem,3.6vw,2.8rem); margin-bottom:16px;}
+  .final-cta p{font-family:'Archivo',sans-serif; color:rgba(252,250,243,0.8); max-width:480px; margin:0 auto 34px; line-height:1.6;}
+
+  footer{
+    background:var(--ink); color:rgba(252,250,243,0.5); text-align:center;
+    padding:28px 6vw 40px; font-family:'Archivo',sans-serif; font-size:0.78rem;
+    border-top:1px solid rgba(252,250,243,0.12);
+  }
+
+  @media (max-width: 760px){
+    .why-grid{grid-template-columns:1fr;}
+    .gallery{grid-template-columns: repeat(2,1fr);}
+    .variant-row{grid-template-columns:1fr;}
+    .trust .wide{grid-template-columns:1fr; gap:28px;}
+    section{padding:64px 6vw;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .btn-wsp{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <!-- REEMPLAZAR: fondo con foto real del sombrero puesto / estilo de vida.
+       Sugerencia: usar background-image en header.hero con la foto de cámara o la generada con modelo. -->
+  <div class="hero-img-placeholder">FOTO HERO — Vueltiao Fino 21 puesto por modelo<br>(reemplazar cuando tengas la imagen)</div>
+  <nav>
+    <div class="brand">Sombreros de Colombia</div>
+  </nav>
+  <div class="hero-content">
+    <div class="eyebrow">Vueltiao Fino 21 · Tejido a mano</div>
+    <h1>El sombrero que es Símbolo Nacional de Colombia.</h1>
+    <p class="sub">Tejido en caña flecha con 21 hebras por trenza, el mismo que representa al país. El punto justo entre finura, tradición y precio.</p>
+    <div class="price-row">
+      <div class="price">$250.000 <small>COP · Envío disponible</small></div>
+    </div>
+    <a class="btn-wsp" href="https://wa.me/573137989898?text=Hola%2C%20quiero%20el%20Sombrero%20Vueltiao%20Fino%2021" target="_blank" rel="noopener">
+      Comprar por WhatsApp →
+    </a>
+  </div>
+</header>
+
+<div class="trenza" aria-hidden="true">
+  <svg viewBox="0 0 900 34" preserveAspectRatio="none">
+    <polyline points="0,17 15,4 30,30 45,4 60,30 75,4 90,30 105,4 120,30 135,4 150,30 165,4 180,30 195,4 210,30 225,4 240,30 255,4 270,30 285,4 300,30 315,4 330,30 345,4 360,30 375,4 390,30 405,4 420,30 435,4 450,30 465,4 480,30 495,4 510,30 525,4 540,30 555,4 570,30 585,4 600,30 615,4 630,30 645,4 660,30 675,4 690,30 705,4 720,30 735,4 750,30 765,4 780,30 795,4 810,30 825,4 840,30 855,4 870,30 885,4 900,17"
+      fill="none" stroke="#A9662B" stroke-width="2.5"/>
+    <polyline points="0,17 15,30 30,4 45,30 60,4 75,30 90,4 105,30 120,4 135,30 150,4 165,30 180,4 195,30 210,4 225,30 240,4 255,30 270,4 285,30 300,4 315,30 330,4 345,30 360,4 375,30 390,4 405,30 420,4 435,30 450,4 465,30 480,4 495,30 510,4 525,30 540,4 555,30 570,4 585,30 600,4 615,30 630,4 645,30 660,4 675,30 690,4 705,30 720,4 735,30 750,4 765,30 780,4 795,30 810,4 825,30 840,4 855,30 870,4 885,30 900,17"
+      fill="none" stroke="#3E4A32" stroke-width="2.5"/>
+  </svg>
+</div>
+
+<section class="why">
+  <div class="wide why-grid">
+    <div>
+      <div class="eyebrow">Por qué el Fino 21</div>
+      <h2 style="margin-bottom:20px;">No es el más fino. Es el que Colombia eligió como propio.</h2>
+      <p>Los sombreros vueltiaos se clasifican por el número de hebras de caña flecha tejidas en cada trenza: entre más hebras, más fino el tejido. Por encima del 21 están el 23, el 27 y grados aún más finos — piezas de altísimo trabajo artesanal, pero de precio elevado que pocos compran para uso diario.</p>
+      <p>El Fino 21 es distinto: es la referencia que el Ministerio de Cultura reconoció como Símbolo Nacional de Colombia. No es un sombrero cualquiera con buen tejido — es el que representa al país. Y sigue siendo lo suficientemente fino como para doblarse y llevarse a cualquier parte.</p>
+    </div>
+    <div class="why-figure">FOTO — Detalle del tejido Fino 21<br>(primer plano de la trenza)</div>
+  </div>
+
+  <div class="tech-block narrow" style="max-width:1100px;">
+    <div class="eyebrow">Ficha técnica</div>
+    <h3>21 hebras. Un tejido más dúctil, no una casualidad.</h3>
+    <p>Cada trenza del Fino 21 está tejida con <strong>21 hebras de caña flecha</strong>, la fibra natural que da origen al sombrero vueltiao. Entre más hebras entran en una misma trenza, más delgada y flexible se vuelve cada una — y eso hace que el tejido completo gane <strong>ductilidad y maleabilidad</strong>.</p>
+    <p>Esa es la razón técnica detrás de algo que se siente casi mágico: puedes doblar el sombrero, enrollarlo, meterlo en el bolsillo o en la maleta — y vuelve a su forma original sin dañarse. No es un truco del material, es consecuencia directa de la finura del tejido.</p>
+  </div>
+
+  <div class="gallery">
+    <div class="ph">Foto — sombrero visto de frente</div>
+    <div class="ph">Foto — detalle de trenza / tejido</div>
+    <div class="ph">Foto — sombrero enrollado en la mano</div>
+  </div>
+</section>
+
+<div class="trenza" aria-hidden="true">
+  <svg viewBox="0 0 900 34" preserveAspectRatio="none">
+    <polyline points="0,17 15,4 30,30 45,4 60,30 75,4 90,30 105,4 120,30 135,4 150,30 165,4 180,30 195,4 210,30 225,4 240,30 255,4 270,30 285,4 300,30 315,4 330,30 345,4 360,30 375,4 390,30 405,4 420,30 435,4 450,30 465,4 480,30 495,4 510,30 525,4 540,30 555,4 570,30 585,4 600,30 615,4 630,30 645,4 660,30 675,4 690,30 705,4 720,30 735,4 750,30 765,4 780,30 795,4 810,30 825,4 840,30 855,4 870,30 885,4 900,17"
+      fill="none" stroke="#7A2A2A" stroke-width="2.5"/>
+    <polyline points="0,17 15,30 30,4 45,30 60,4 75,30 90,4 105,30 120,4 135,30 150,4 165,30 180,4 195,30 210,4 225,30 240,4 255,30 270,4 285,30 300,4 315,30 330,4 345,30 360,4 375,30 390,4 405,30 420,4 435,30 450,4 465,30 480,4 495,30 510,4 525,30 540,4 555,30 570,4 585,30 600,4 615,30 630,4 645,30 660,4 675,30 690,4 705,30 720,4 735,30 750,4 765,30 780,4 795,30 810,4 825,30 840,4 855,30 870,4 885,30 900,17"
+      fill="none" stroke="#A9662B" stroke-width="2.5"/>
+  </svg>
+</div>
+
+<section class="variants">
+  <div class="wide">
+    <div class="variants-intro">
+      <div class="eyebrow">Más opciones</div>
+      <h2>¿Buscas más finura, o algo más accesible?</h2>
+      <p>El Fino 21 es nuestro punto de referencia, pero manejamos todo el rango de calidad — desde piezas de colección hasta opciones de entrada, todas con el mismo respaldo de La Casa Artesanal.</p>
+    </div>
+
+    <div class="eyebrow" style="margin-bottom:18px;">Más finos que el 21</div>
+    <div class="variant-row">
+      <div class="variant-card">
+        <div class="thumb">Foto Fino 23</div>
+        <div class="info">
+          <span class="tag">Fino 23</span>
+          <h4>23 hebras por trenza</h4>
+          <p>Un grado más de finura y suavidad al tacto. Para quien quiere una pieza superior de colección.</p>
+          <a href="https://wa.me/573137989898?text=Hola%2C%20quiero%20cotizar%20el%20Sombrero%20Vueltiao%20Fino%2023" target="_blank" rel="noopener">Cotizar por WhatsApp →</a>
+        </div>
+      </div>
+      <div class="variant-card">
+        <div class="thumb">Foto Fino 27</div>
+        <div class="info">
+          <span class="tag">Fino 27</span>
+          <h4>27 hebras por trenza</h4>
+          <p>Máxima expresión del tejido artesanal. Pieza especial, tiempos de entrega más largos.</p>
+          <a href="https://wa.me/573137989898?text=Hola%2C%20quiero%20cotizar%20el%20Sombrero%20Vueltiao%20Fino%2027" target="_blank" rel="noopener">Cotizar por WhatsApp →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="eyebrow" style="margin-bottom:18px;">Igual de finos, más accesibles</div>
+    <div class="variant-row" style="margin-bottom:0;">
+      <div class="variant-card">
+        <div class="thumb">Foto Fino 19</div>
+        <div class="info">
+          <span class="tag">Fino 19</span>
+          <h4>19 hebras por trenza</h4>
+          <p>Conserva la propiedad de doblarse sin dañarse, con un precio más accesible que el 21.</p>
+          <a href="https://wa.me/573137989898?text=Hola%2C%20quiero%20cotizar%20el%20Sombrero%20Vueltiao%20Fino%2019" target="_blank" rel="noopener">Cotizar por WhatsApp →</a>
+        </div>
+      </div>
+      <div class="variant-card">
+        <div class="thumb">Foto Fino 15 machihembriado</div>
+        <div class="info">
+          <span class="tag">Fino 15 · Machihembriado</span>
+          <h4>15 hebras, tejido machihembriado</h4>
+          <p>Entrada a la línea fina. Buena relación calidad-precio para quien prueba por primera vez.</p>
+          <a href="https://wa.me/573137989898?text=Hola%2C%20quiero%20cotizar%20el%20Sombrero%20Vueltiao%20Fino%2015%20Machihembriado" target="_blank" rel="noopener">Cotizar por WhatsApp →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="wide">
+    <h2>Respaldo real, no solo una página web.</h2>
+    <div class="trust-item">
+      <div class="eyebrow">Tienda física</div>
+      <h4>La Casa Artesanal</h4>
+      <p>Detrás de esta página hay una tienda física con trayectoria. No compras a un perfil anónimo.</p>
+    </div>
+    <div class="trust-item">
+      <div class="eyebrow">Autenticidad</div>
+      <h4>Tejido artesanal verificado</h4>
+      <p>Cada sombrero es tejido a mano en caña flecha, siguiendo la técnica tradicional zenú.</p>
+    </div>
+    <div class="trust-item">
+      <div class="eyebrow">Envíos</div>
+      <h4>A toda Colombia</h4>
+      <p>Coordinamos el envío directamente por WhatsApp, con tiempos claros desde el primer mensaje.</p>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <h2>Tu Fino 21 te está esperando.</h2>
+  <p>Escríbenos ahora y coordinamos tu compra directamente por WhatsApp — sin formularios, sin vueltas.</p>
+  <a class="btn-wsp" href="https://wa.me/573137989898?text=Hola%2C%20quiero%20el%20Sombrero%20Vueltiao%20Fino%2021" target="_blank" rel="noopener">
+    Comprar por WhatsApp →
+  </a>
+</section>
+
+<footer>
+  Sombreros de Colombia · La Casa Artesanal — Tejido artesanal en caña flecha
+</footer>
+
+</body>
+</html>
